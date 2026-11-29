@@ -10,3 +10,4 @@ Site vitrine en français dédié à l'achat-revente, aux agents d'achat et au c
 - **Style** : les couleurs et polices principales sont définies au début du bloc CSS, dans `:root`.
 
 Les recommandations sont éditoriales. Vérifiez les informations, frais et conditions des agents avant publication ou commande.
+## frérot si tu lis sa t juste un stupide neggaaaa
