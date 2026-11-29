@@ -1,13 +1,9 @@
 # Flip Club
 
-Site vitrine en français dédié à l'achat-revente, aux agents d'achat et au calcul de marge. Le site est autonome : ouvrez `index.html` dans un navigateur ou publiez le fichier sur un hébergement statique.
+Site statique en français pour comparer les agents d'achat en Chine, examiner des signaux publics de fiabilité, comparer des devis d'expédition au kilo et estimer une marge de revente.
 
-## Modifier le contenu
+Ouvre `index.html` dans un navigateur ou publie-le sur un hébergement statique. Le comparatif est daté du 29 novembre 2026. Les frais, délais, notes d'avis et états de service évoluent : les liens officiels et les sources sont présents sur la page.
 
-- **Agents et recommandations** : modifiez le tableau `suppliers` dans le script en bas de `index.html`. Chaque entrée contient son nom, son texte, ses points à vérifier et son lien.
-- **Calculateur** : les champs et leur calcul se trouvent dans la section `#calculateur` et la fonction `updateCalculator()`.
-- **Méthode, idées et FAQ** : modifiez directement les sections correspondantes dans `index.html`.
-- **Style** : les couleurs et polices principales sont définies au début du bloc CSS, dans `:root`.
+Les agents ne publient pas tous un tarif unique par kilo. Dans « Prix & livraison », récupère le devis du même colis sur chaque site, puis saisis son coût et son délai pour comparer le prix réel au poids.
 
-Les recommandations sont éditoriales. Vérifiez les informations, frais et conditions des agents avant publication ou commande.
-## frérot si tu lis sa t juste un stupide neggaaaa
+Le calculateur de marge se trouve dans `#calculateur`; les fournisseurs et critères sont définis dans le tableau `suppliers` du script en bas de `index.html`.

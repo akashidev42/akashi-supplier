@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3ed">
-  <meta name="description" content="Le guide indépendant pour sourcer, acheter et revendre plus intelligemment : agents, méthode et calculateur de marge.">
-  <title>Flip Club — Source mieux. Revends malin.</title>
+  <meta name="description" content="Comparatif d'agents d'achat en Chine, signaux de fiabilité, liens vers leurs devis d'expédition et comparateur de prix réel au kilo.">
+  <title>Flip Club — Comparatif des agents d'achat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -117,6 +117,43 @@
     .agent-opinion strong { color: var(--ink); }
     .arrow-link { display: inline-flex; align-items: center; gap: 7px; color: var(--purple); font-size: 11px; font-weight: 700; }
     .disclaimer { margin: 17px 0 0; color: #898a81; font-size: 10px; line-height: 1.6; }
+    .research-stamp { display: inline-flex; align-items: center; gap: 7px; margin-top: 15px; padding: 8px 11px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: #65675f; font-size: 10px; }
+    .research-stamp strong { color: var(--ink); }
+    .comparison-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+    .comparison-table { width: 100%; min-width: 930px; border-collapse: collapse; text-align: left; }
+    .comparison-table th { padding: 14px 15px; background: #eeece4; color: #65675f; font-family: var(--mono); font-size: 9px; font-weight: 400; letter-spacing: .07em; text-transform: uppercase; }
+    .comparison-table td { padding: 16px 15px; border-top: 1px solid var(--line); vertical-align: top; font-size: 11px; line-height: 1.55; }
+    .comparison-table tr:first-child td { border-top: 0; }
+    .comparison-table tr.recommended { background: #f7f9ec; }
+    .comparison-table tr.paused { background: #fff1ed; }
+    .compare-agent { display: flex; align-items: center; gap: 9px; min-width: 120px; }
+    .compare-mark { width: 28px; height: 28px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 8px; background: var(--green); font-family: var(--display); font-weight: 700; }
+    .comparison-table tr:nth-child(2n) .compare-mark { background: #e8e1ff; }
+    .compare-agent strong { display: block; font-family: var(--display); font-size: 14px; letter-spacing: -.04em; }
+    .compare-agent small { color: var(--muted); font-size: 9px; }
+    .signal { display: inline-flex; padding: 5px 8px; border-radius: 20px; background: #e4f0d7; color: #405227; font-size: 9px; font-weight: 700; white-space: nowrap; }
+    .signal.caution { background: #fff0cc; color: #76561a; }
+    .signal.alert { background: #ffd9d0; color: #8c3022; }
+    .table-links { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; white-space: nowrap; }
+    .quote-tool { margin-top: 29px; padding: 25px; border: 1px solid var(--line); border-radius: 11px; background: #eeece4; }
+    .quote-tool-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    .quote-tool h3 { margin: 8px 0 0; font-family: var(--display); font-size: 25px; letter-spacing: -.06em; }
+    .quote-tool-head p { max-width: 420px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .quote-context { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .quote-context .field { min-width: 170px; }
+    .quote-context .field label { color: #65675f; }
+    .quote-context input, .quote-context select, .quote-input { width: 100%; min-width: 92px; height: 39px; padding: 0 10px; border: 1px solid #d5d3c9; border-radius: 5px; background: var(--white); color: var(--ink); font-family: var(--mono); font-size: 12px; }
+    .quote-context select { min-width: 190px; }
+    .quote-input:focus, .quote-context input:focus, .quote-context select:focus { outline: 2px solid var(--purple); outline-offset: 1px; }
+    .quote-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .quote-table th { padding: 10px 8px; color: #676960; font-family: var(--mono); font-size: 9px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; }
+    .quote-table td { padding: 9px 8px; border-top: 1px solid #d5d3c9; font-size: 11px; }
+    .quote-table tr.best-quote td { background: #e5f1cf; }
+    .quote-table tr.unavailable { color: #8c5549; }
+    .quote-output { color: var(--purple); font-family: var(--mono); font-weight: 500; white-space: nowrap; }
+    .quote-message { min-height: 18px; margin: 13px 0 0; color: #55574f; font-size: 11px; font-weight: 600; }
+    .quote-caveat { margin: 12px 0 0; color: #76776f; font-size: 10px; line-height: 1.6; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
     .calculator-section { background: #23251f; color: white; }
     .calculator-section .eyebrow { color: #b6b8ad; }
@@ -184,6 +221,8 @@
       .hero-visual { min-height: 355px; }
       .orbit { width: 320px; height: 320px; }
       .agent-grid { grid-template-columns: repeat(2, 1fr); }
+      .quote-tool { padding: 18px; }
+      .quote-tool-head { align-items: flex-start; flex-direction: column; }
       .steps-grid { grid-template-columns: repeat(2, 1fr); }
       .ideas-grid { grid-template-columns: repeat(2, 1fr); }
       .idea-card:first-child { grid-column: span 2; }
@@ -213,6 +252,9 @@
       .section-head { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 26px; }
       .section-head h2 { font-size: 41px; }
       .agent-grid { grid-template-columns: 1fr; }
+      .quote-tool { padding: 15px; }
+      .quote-table { min-width: 650px; }
+      .quote-table-wrap { overflow-x: auto; }
       .agent-card { min-height: 285px; }
       .calc-card { grid-template-columns: 1fr; }
       .calc-inputs { gap: 17px 12px; padding: 20px; }
@@ -235,13 +277,13 @@
       <a class="brand" href="#accueil" aria-label="Flip Club, accueil"><span class="brand-mark">↗</span> flip club<span style="color:var(--purple)">.</span></a>
       <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
       <div class="nav-links">
-        <a href="#agents">Les agents</a>
+        <a href="#agents">Comparatif agents</a>
+        <a href="#livraison">Prix & livraison</a>
         <a href="#methode">La méthode</a>
         <a href="#calculateur">Calculateur</a>
-        <a href="#idees">Idées produits</a>
         <a href="#faq">FAQ</a>
       </div>
-      <a class="nav-cta" href="#calculateur">Calculer ma marge ↗</a>
+      <a class="nav-cta" href="#livraison">Comparer un devis ↗</a>
     </nav>
   </header>
 
@@ -249,16 +291,16 @@
     <section class="hero" id="accueil">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow mono">Le guide achat-revente, sans blabla</div>
-          <h1>Tu sources.<br>Tu <span>flip.</span><br>Tu progresses.</h1>
-          <p class="hero-copy">Les bons réflexes pour trouver un fournisseur, choisir ton agent et savoir si ton prochain achat vaut vraiment le coup.</p>
+          <div class="eyebrow mono">Comparatif indépendant · Mis à jour le 29 novembre 2026</div>
+          <h1>Choisis ton agent.<br>Compare le <span>vrai</span><br>coût livré.</h1>
+          <p class="hero-copy">Agents d’achat en Chine, signaux de fiabilité et devis d’expédition : compare les services sur des éléments vérifiables, puis mesure le prix réel au kilo.</p>
           <div class="hero-actions">
-            <a class="button" href="#agents">Trouver mon agent <span>↗</span></a>
-            <a class="button secondary" href="#methode">Découvrir la méthode</a>
+            <a class="button" href="#agents">Voir le comparatif <span>↗</span></a>
+            <a class="button secondary" href="#livraison">Comparer les frais</a>
           </div>
           <div class="hero-note">
             <div class="avatars" aria-hidden="true"><span class="avatar">✳</span><span class="avatar">↗</span><span class="avatar">✦</span></div>
-            <span>Des conseils concrets. Tes décisions, ton business.</span>
+            <span>Pas de tarifs inventés. Des critères et des sources.</span>
           </div>
         </div>
         <div class="hero-visual" aria-label="Illustration d'une paire de baskets à revendre">
@@ -270,7 +312,7 @@
             </div>
             <div class="product-meta">
               <div><strong>La bonne trouvaille</strong><span>Recherche · comparaison · calcul</span></div>
-              <span class="price">?? €</span>
+              <span class="price">Coût livré</span>
             </div>
           </div>
           <div class="float-tag one"><span class="mini-icon">⌕</span> Sourcer malin</div>
@@ -282,27 +324,63 @@
     <div class="ticker" aria-label="Catégories couvertes">
       <div class="ticker-track wrap">
         <div class="ticker-item"><span class="ticker-star">✳</span><strong>Fournisseurs</strong><span>bien choisis</span></div>
-        <div class="ticker-item"><span class="ticker-star">✳</span><strong>Agents</strong><span>à comparer</span></div>
-        <div class="ticker-item"><span class="ticker-star">✳</span><strong>Calculateur</strong><span>de marge</span></div>
-        <div class="ticker-item"><span class="ticker-star">✳</span><strong>Vente</strong><span>plus futée</span></div>
+        <div class="ticker-item"><span class="ticker-star">✳</span><strong>7 services</strong><span>comparés</span></div>
+        <div class="ticker-item"><span class="ticker-star">✳</span><strong>Devis réels</strong><span>comparés au kilo</span></div>
+        <div class="ticker-item"><span class="ticker-star">✳</span><strong>Signaux fiabilité</strong><span>avec sources</span></div>
       </div>
     </div>
 
     <section id="agents">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="eyebrow mono">01 — Trouve ton intermédiaire</div><h2>Un bon agent,<br>ça change la donne.</h2></div>
-          <p>Un agent peut aider à acheter auprès de vendeurs, regrouper des articles et organiser l’expédition. Compare toujours les frais, les options et les conditions du moment.</p>
+          <div><div class="eyebrow mono">01 — Comparatif vérifié</div><h2>Les agents ne se valent pas.</h2></div>
+          <p>Mon avis : Superbuy est le choix le mieux documenté pour débuter. BoonBuy est une option à surveiller. Le prix le plus bas ne suffit pas : regarde aussi les preuves, les protections et les conditions.</p>
         </div>
-        <div class="agent-grid" id="agent-grid"></div>
-        <p class="disclaimer">Sélection éditoriale, pas un classement indépendant ni une garantie de qualité. Les services, frais, délais et disponibilités changent : vérifie les informations directement auprès de chaque agent avant de commander. Certains liens peuvent être des liens partenaires si tu les remplaces par tes propres liens affiliés.</p>
+        <div class="research-stamp"><strong>Recherche effectuée :</strong> 29 novembre 2026 <span>·</span> France métropolitaine comme destination de référence</div>
+        <div class="comparison-wrap">
+          <table class="comparison-table">
+            <thead>
+              <tr><th>Agent</th><th>Signal de fiabilité</th><th>Mon avis</th><th>Prix / délai d’envoi</th><th>Sources</th></tr>
+            </thead>
+            <tbody id="agent-comparison"></tbody>
+          </table>
+        </div>
+        <p class="disclaimer">Sélection de 7 services trouvés lors de la recherche — le marché est plus vaste et évolue. Les avis publics ne prouvent pas la qualité d’une commande. Les frais et délais dépendent du pays, du poids volumétrique, du contenu, de la ligne choisie et de la période. Vérifie les conditions officielles avant de payer.</p>
+        <div id="allchina-alert" class="disclaimer" role="status"></div>
+      </div>
+    </section>
+
+    <section id="livraison">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow mono">02 — Comparateur des frais réels</div><h2>Combien coûte ton kilo ?</h2></div>
+          <p>Récupère un devis sur le site de chaque agent, puis compare le coût au poids réel du même colis. La comparaison se met à jour immédiatement.</p>
+        </div>
+        <div class="quote-tool">
+          <div class="quote-tool-head">
+            <div><div class="eyebrow mono">Devis pour le même colis</div><h3>Prix au kg + délai annoncé</h3></div>
+            <p>Les agents calculent rarement un tarif universel au kilo. Leurs estimateurs tiennent compte de la destination, de la ligne et souvent des dimensions du paquet.</p>
+          </div>
+          <div class="quote-context">
+            <div class="field"><label for="quote-destination">Destination du colis</label><select id="quote-destination"><option>France métropolitaine</option><option>Belgique</option><option>Suisse</option><option>Canada</option><option>États-Unis</option><option>Autre pays</option></select></div>
+            <div class="field"><label for="quote-weight">Poids réel du colis</label><div class="input-wrap"><input id="quote-weight" type="number" min="0.01" step="0.01" value="2"><span>kg</span></div></div>
+          </div>
+          <div class="quote-table-wrap">
+            <table class="quote-table">
+              <thead><tr><th>Agent</th><th>Devis transport</th><th>Prix effectif / kg</th><th>Délai annoncé</th><th>Calculer un devis</th></tr></thead>
+              <tbody id="shipping-quotes"></tbody>
+            </table>
+          </div>
+          <p class="quote-message" id="quote-message" aria-live="polite">Ouvre un calculateur officiel et saisis le montant du même colis pour comparer les agents.</p>
+          <p class="quote-caveat">Le résultat €/kg = devis international ÷ poids réel saisi. Ce n’est pas un tarif officiel : les transporteurs peuvent facturer le poids volumétrique, appliquer un poids minimum et ajouter des suppléments. Les délais affichés par l’agent sont des estimations, pas des garanties. Douanes, taxes et frais de service sont à vérifier séparément.</p>
+        </div>
       </div>
     </section>
 
     <section class="calculator-section" id="calculateur">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="eyebrow mono">02 — Les chiffres d’abord</div><h2>Combien tu gardes<br>vraiment ?</h2></div>
+          <div><div class="eyebrow mono">03 — Les chiffres d’abord</div><h2>Combien tu gardes<br>vraiment ?</h2></div>
           <p>Estime ta marge avant d’acheter. Ajoute tous les coûts : le prix fournisseur n’est qu’une partie de l’histoire.</p>
         </div>
         <div class="calc-card">
@@ -331,7 +409,7 @@
     <section id="methode">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="eyebrow mono">03 — De l’idée à la vente</div><h2>Le plan, en quatre étapes.</h2></div>
+          <div><div class="eyebrow mono">04 — De l’idée à la vente</div><h2>Le plan, en quatre étapes.</h2></div>
           <p>Pas besoin de commander en gros dès le premier jour. Valide la demande, les coûts et la qualité avant de passer à l’échelle.</p>
         </div>
         <div class="steps-grid">
@@ -346,7 +424,7 @@
     <section class="ideas-section" id="idees">
       <div class="wrap">
         <div class="section-head">
-          <div><div class="eyebrow mono">04 — Pistes à explorer</div><h2>Des idées, pas des promesses.</h2></div>
+          <div><div class="eyebrow mono">05 — Pistes à explorer</div><h2>Des idées, pas des promesses.</h2></div>
           <p>Quelques catégories à étudier selon ta clientèle, la saison et les règles de ta plateforme.</p>
         </div>
         <div class="ideas-grid">
@@ -359,13 +437,14 @@
 
     <section id="faq">
       <div class="wrap faq-layout">
-        <div class="faq-intro"><div class="eyebrow mono">05 — Questions fréquentes</div><h2>Avant de<br>te lancer.</h2><p>La revente demande de la recherche et une bonne gestion des risques. Voici quelques bases pour démarrer plus sereinement.</p></div>
+        <div class="faq-intro"><div class="eyebrow mono">06 — Questions fréquentes</div><h2>Avant de<br>te lancer.</h2><p>La revente demande de la recherche et une bonne gestion des risques. Voici quelques bases pour démarrer plus sereinement.</p></div>
         <div class="faq-list">
-          <details><summary>Quel agent choisir pour commencer ?</summary><p>Compare d’abord BoonBuy et HipoBuy selon les produits que tu recherches, les frais affichés, les options de contrôle qualité, les moyens de paiement et les retours récents d’utilisateurs. Fais un petit test avant une commande importante.</p></details>
+          <details><summary>Quel agent choisir pour commencer ?</summary><p>Mon avis : Superbuy présente le dossier public le plus documenté (ancienneté revendiquée, photos QC, stockage et estimateur de transport). BoonBuy peut être une alternative à tester, mais son site indique une création récente et son aperçu Trustpilot consulté comptait 57 avis. Commence par un petit colis et vérifie les avis les plus récents.</p></details>
           <details><summary>Comment savoir si un produit est rentable ?</summary><p>Estime le prix auquel il peut réellement se vendre, puis soustrais achat, livraison, frais de plateforme, emballage et autres coûts. Le calculateur ci-dessus donne une estimation, pas une garantie de vente.</p></details>
           <details><summary>Est-ce qu’il faut commander beaucoup dès le début ?</summary><p>Non. Un petit échantillon ou un lot limité aide à vérifier la qualité, les délais et la demande sans immobiliser trop de budget.</p></details>
           <details><summary>Quels produits faut-il éviter ?</summary><p>Évite les contrefaçons, les produits interdits ou dangereux et les articles dont tu ne peux pas établir l’origine ou la conformité. Vérifie les règles de ta plateforme et les obligations locales avant toute mise en vente.</p></details>
-          <details><summary>Comment vérifier les frais d’un agent ?</summary><p>Consulte son site officiel au moment de la commande et additionne le prix de l’article, les frais de service, la livraison internationale et les éventuels frais douaniers. Les tarifs et conditions peuvent évoluer.</p></details>
+          <details><summary>Pourquoi le comparateur n’affiche-t-il pas un prix fixe au kilo ?</summary><p>Un colis de 2 kg peut coûter différemment selon ses dimensions, le pays, la ligne, le contenu et la saison. Les frais ne sont pas un tarif universel. Ouvre le devis de chaque agent pour le même colis, puis saisis le montant et le délai annoncés dans le comparateur.</p></details>
+          <details><summary>Que faire avant d’utiliser AllChinaBuy ?</summary><p>Au 29 novembre 2026, son site officiel annonce une maintenance liée à une attaque informatique non résolue. N’envoie pas d’argent ni de nouvelle commande tant que l’entreprise n’a pas confirmé officiellement le retour à la normale et la sécurisation du service.</p></details>
         </div>
       </div>
     </section>
@@ -375,45 +454,98 @@
     <div class="wrap footer-row">
       <a class="brand" href="#accueil"><span class="brand-mark">↗</span> flip club<span style="color:var(--purple)">.</span></a>
       <p>Guide indépendant. Vérifie les règles et les coûts avant d’acheter ou de revendre.</p>
-      <div class="footer-links"><a href="#agents">Les agents</a><a href="#calculateur">Calculateur</a><a href="#faq">FAQ</a></div>
+      <div class="footer-links"><a href="#agents">Comparatif</a><a href="#livraison">Prix au kg</a><a href="#calculateur">Calculateur</a><a href="#faq">FAQ</a></div>
     </div>
   </footer>
 
   <script>
     const suppliers = [
       {
+        name: "Superbuy",
+        mark: "S",
+        recommendation: "Mon choix le plus rassurant pour débuter",
+        signal: "Documentation publique la plus solide",
+        signalType: "good",
+        evidence: "Le site annonce un service depuis 2012, le contrôle qualité gratuit, 90 jours de stockage et plus de 100 lignes d’expédition. Ce sont des informations de l’entreprise, pas un audit indépendant.",
+        shipping: "Devis selon le pays, la ligne et le colis. Estimateur officiel en ligne.",
+        website: "https://www.superbuy.com/en/page/query/freight/",
+        reviews: "https://www.google.com/search?q=Superbuy+Trustpilot+reviews",
+        shippingDisabled: false
+      },
+      {
         name: "BoonBuy",
         mark: "B",
-        label: "Notre point de départ",
-        favorite: true,
-        description: "À explorer si tu veux centraliser tes recherches et comparer les options d’achat et d’expédition proposées.",
-        points: ["À comparer : frais", "À vérifier : contrôle qualité"],
-        note: "Coup de cœur éditorial",
-        url: "https://www.boonbuy.com"
+        recommendation: "À tester sur une petite commande",
+        signal: "4,0/5 · 57 avis relevés",
+        signalType: "caution",
+        evidence: "Le site officiel indique une création en 2025 : le recul est donc limité. L’aperçu Trustpilot consulté le 29/11/2026 affichait 4,0/5 sur 57 avis; vérifie la note et les avis récents avant de payer.",
+        shipping: "Le site annonce l’inspection photo, le regroupement et l’envoi mondial. Prix et délai exacts à demander selon le colis.",
+        website: "https://boonbuy.com",
+        reviews: "https://www.trustpilot.com/review/boonbuy.com",
+        shippingDisabled: false
+      },
+      {
+        name: "Sugargoo",
+        mark: "S",
+        recommendation: "Alternative à mettre en concurrence",
+        signal: "Service établi selon le site",
+        signalType: "good",
+        evidence: "Le site revendique cinq ans d’activité, une assistance 24/7 et une couverture de plus de 200 pays. Ce sont des affirmations commerciales; aucun score indépendant comparable n’a été retenu.",
+        shipping: "Lignes disponibles et devis dépendent du pays, des articles et du poids volumétrique.",
+        website: "https://www.sugargoo.com",
+        reviews: "https://www.google.com/search?q=Sugargoo+Trustpilot+reviews",
+        shippingDisabled: false
+      },
+      {
+        name: "CSSBuy",
+        mark: "C",
+        recommendation: "À comparer sur le coût complet",
+        signal: "Agent actif · vérifie les avis récents",
+        signalType: "caution",
+        evidence: "Le site propose un service d’achat sur les places de marché chinoises. Les frais, protections et retours doivent être confirmés dans les conditions actuelles et les avis récents.",
+        shipping: "Pas de prix universel au kilo vérifié. Demande le devis de la ligne exacte pour la même destination.",
+        website: "https://www.cssbuy.com",
+        reviews: "https://www.google.com/search?q=CSSBuy+Trustpilot+reviews",
+        shippingDisabled: false
       },
       {
         name: "HipoBuy",
         mark: "H",
-        label: "Une autre option",
-        favorite: false,
-        description: "Une alternative à mettre en regard de BoonBuy : compare les services, les conditions et le coût complet selon ton panier.",
-        points: ["À comparer : livraison", "À vérifier : retours"],
-        note: "À comparer selon ton besoin",
-        url: "https://hipobuy.com"
+        recommendation: "À tester prudemment",
+        signal: "Avis tiers à vérifier avant achat",
+        signalType: "caution",
+        evidence: "Le site présente un service d’achat et des photos de contrôle qualité. Je n’ai pas pu vérifier un score et un volume d’avis indépendants fiables; commence par un petit montant.",
+        shipping: "Tarifs et délais doivent être obtenus dans le devis en fonction du pays et du colis.",
+        website: "https://hipobuy.com",
+        reviews: "https://www.trustpilot.com/review/hipobuy.com",
+        shippingDisabled: false
       },
       {
-        name: "Ton prochain agent",
-        mark: "+",
-        label: "À personnaliser",
-        favorite: false,
-        description: "Ajoute ici un fournisseur ou un agent que tu as testé. Partage une recommandation utile, transparente et à jour.",
-        points: ["Ajoute ton avis", "Mets à jour les infos"],
-        note: "Ta sélection",
-        url: "#agents"
+        name: "OopBuy",
+        mark: "O",
+        recommendation: "Autre option, preuves limitées",
+        signal: "Note indépendante non vérifiée",
+        signalType: "caution",
+        evidence: "Le site est en ligne et présente un service d’achat depuis les plateformes chinoises. Les garanties, frais et avis récents sont à examiner avant de lui confier un gros panier.",
+        shipping: "Aucun tarif fixe comparable au kilo vérifié. Utilise le devis officiel du colis.",
+        website: "https://oopbuy.com",
+        reviews: "https://www.google.com/search?q=OopBuy+reviews+Trustpilot",
+        shippingDisabled: false
+      },
+      {
+        name: "AllChinaBuy",
+        mark: "!",
+        recommendation: "Ne pas commander pour le moment",
+        signal: "Maintenance sécurité annoncée",
+        signalType: "alert",
+        evidence: "Le site officiel affiche un avis de maintenance après une attaque informatique qu’il indique ne pas avoir entièrement résolue. Attends une confirmation officielle de retour à la normale.",
+        shipping: "Service en maintenance au 29/11/2026. Aucun nouveau devis.",
+        website: "https://www.allchinabuy.com",
+        reviews: "https://www.google.com/search?q=AllChinaBuy+security+maintenance+2026",
+        shippingDisabled: true
       }
     ];
 
-    const agentGrid = document.querySelector("#agent-grid");
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
       "&": "&amp;",
       "<": "&lt;",
@@ -421,21 +553,78 @@
       '"': "&quot;",
       "'": "&#39;"
     })[character]);
-    agentGrid.innerHTML = suppliers.map((supplier) => `
-      <article class="agent-card">
-        <div class="agent-top">
-          <div class="agent-logo" aria-hidden="true">${escapeHtml(supplier.mark)}</div>
-          <span class="badge${supplier.favorite ? " pick" : ""}">${escapeHtml(supplier.label)}</span>
-        </div>
-        <h3>${escapeHtml(supplier.name)}</h3>
-        <p>${escapeHtml(supplier.description)}</p>
-        <div class="agent-points">${supplier.points.map((point) => `<span>${escapeHtml(point)}</span>`).join("")}</div>
-        <div class="agent-bottom">
-          <span class="agent-opinion"><strong>${escapeHtml(supplier.note)}</strong></span>
-          <a class="arrow-link" href="${escapeHtml(/^https?:\/\//i.test(supplier.url) || supplier.url.startsWith("#") ? supplier.url : "#agents")}"${/^https?:\/\//i.test(supplier.url) ? ' target="_blank" rel="noopener noreferrer"' : ""}>Découvrir <span>↗</span></a>
-        </div>
-      </article>
+    const comparisonBody = document.querySelector("#agent-comparison");
+    const quoteBody = document.querySelector("#shipping-quotes");
+
+    comparisonBody.innerHTML = suppliers.map((supplier) => `
+      <tr class="${supplier.name === "Superbuy" ? "recommended" : ""}${supplier.shippingDisabled ? " paused" : ""}">
+        <td><div class="compare-agent"><span class="compare-mark">${escapeHtml(supplier.mark)}</span><div><strong>${escapeHtml(supplier.name)}</strong><small>Agent d’achat & expédition</small></div></div></td>
+        <td><span class="signal ${supplier.signalType === "alert" ? "alert" : supplier.signalType === "caution" ? "caution" : ""}">${escapeHtml(supplier.signal)}</span><p>${escapeHtml(supplier.evidence)}</p></td>
+        <td>${escapeHtml(supplier.recommendation)}</td>
+        <td>${escapeHtml(supplier.shipping)}</td>
+        <td><div class="table-links"><a class="arrow-link" href="${escapeHtml(supplier.website)}" target="_blank" rel="noopener noreferrer">Site officiel ↗</a><a class="arrow-link" href="${escapeHtml(supplier.reviews)}" target="_blank" rel="noopener noreferrer">${supplier.name === "AllChinaBuy" ? "État du service ↗" : "Avis / recherche ↗"}</a></div></td>
+      </tr>
     `).join("");
+
+    quoteBody.innerHTML = suppliers.map((supplier, index) => `
+      <tr class="${supplier.shippingDisabled ? "unavailable" : ""}" data-supplier="${index}">
+        <td><strong>${escapeHtml(supplier.name)}</strong>${supplier.shippingDisabled ? " · suspendu" : ""}</td>
+        <td>${supplier.shippingDisabled ? "Indisponible" : `<label class="sr-only" for="quote-price-${index}">Prix du devis d’expédition pour ${escapeHtml(supplier.name)} en euros</label><input class="quote-input quote-price" id="quote-price-${index}" type="number" min="0" step="0.01" placeholder="Montant en €" inputmode="decimal">`}</td>
+        <td class="quote-output per-kilo">—</td>
+        <td>${supplier.shippingDisabled ? "—" : `<label class="sr-only" for="quote-days-${index}">Délai annoncé pour ${escapeHtml(supplier.name)} en jours</label><input class="quote-input quote-days" id="quote-days-${index}" type="number" min="1" step="1" placeholder="jours" inputmode="numeric">`}</td>
+        <td><a class="arrow-link" href="${escapeHtml(supplier.website)}" target="_blank" rel="noopener noreferrer">${supplier.shippingDisabled ? "Avis officiel ↗" : "Ouvrir ↗"}</a></td>
+      </tr>
+    `).join("");
+
+    const quoteWeight = document.querySelector("#quote-weight");
+    const quoteDestination = document.querySelector("#quote-destination");
+    const quoteMessage = document.querySelector("#quote-message");
+    const formatEuro = (amount) => `${amount.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+
+    function updateShippingComparison() {
+      const weight = Number(quoteWeight.value);
+      const quotes = [];
+
+      suppliers.forEach((supplier, index) => {
+        const row = quoteBody.querySelector(`[data-supplier="${index}"]`);
+        row.classList.remove("best-quote");
+        if (supplier.shippingDisabled || !Number.isFinite(weight) || weight <= 0) {
+          row.querySelector(".per-kilo").textContent = "—";
+          return;
+        }
+
+        const priceInput = row.querySelector(".quote-price");
+        const daysInput = row.querySelector(".quote-days");
+        const price = Number(priceInput.value);
+        const days = Number(daysInput.value);
+        const perKilo = price > 0 ? price / weight : null;
+        row.querySelector(".per-kilo").textContent = perKilo === null ? "—" : `${formatEuro(perKilo)} / kg`;
+        if (perKilo !== null) quotes.push({ supplier, row, perKilo, days });
+      });
+
+      if (!Number.isFinite(weight) || weight <= 0) {
+        quoteMessage.textContent = "Saisis un poids de colis supérieur à 0 kg pour calculer le prix au kilo.";
+        return;
+      }
+
+      if (!quotes.length) {
+        quoteMessage.textContent = `Destination : ${quoteDestination.value}. Saisis au moins un devis officiel pour comparer ce colis de ${weight} kg.`;
+        return;
+      }
+
+      const cheapest = quotes.reduce((best, quote) => quote.perKilo < best.perKilo ? quote : best);
+      cheapest.row.classList.add("best-quote");
+      const delivery = cheapest.days > 0 ? ` · délai annoncé : ${cheapest.days} jours` : "";
+      quoteMessage.textContent = `Meilleur devis saisi : ${cheapest.supplier.name} à ${formatEuro(cheapest.perKilo)} / kg${delivery}. Destination : ${quoteDestination.value}.`;
+    }
+
+    quoteBody.querySelectorAll("input").forEach((input) => input.addEventListener("input", updateShippingComparison));
+    quoteWeight.addEventListener("input", updateShippingComparison);
+    quoteDestination.addEventListener("change", updateShippingComparison);
+    updateShippingComparison();
+
+    const allChinaBuyAlert = document.querySelector("#allchina-alert");
+    allChinaBuyAlert.innerHTML = `<span class="signal alert">Alerte service</span> <strong>AllChinaBuy :</strong> le site officiel annonce une maintenance liée à une attaque informatique non résolue au moment de la vérification. Évite d’y envoyer de l’argent ou des commandes en attendant une confirmation officielle de sécurisation. <a class="arrow-link" href="${escapeHtml(suppliers.find((supplier) => supplier.name === "AllChinaBuy").website)}" target="_blank" rel="noopener noreferrer">Voir l’avis officiel ↗</a>`;
 
     const fields = ["buy-price", "sell-price", "shipping", "fees", "other-costs", "quantity"];
     const readValue = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
