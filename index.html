@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Le guide indépendant pour sourcer, acheter et revendre plus intelligemment : agents, méthode et calculateur de marge.">
+  <title>Flip Club — Source mieux. Revends malin.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f3ed;
+      --ink: #20231f;
+      --muted: #777a70;
+      --line: #dfded5;
+      --green: #d7f36a;
+      --purple: #7757ef;
+      --coral: #ff765e;
+      --white: #fffefa;
+      --mono: "DM Mono", monospace;
+      --sans: "DM Sans", sans-serif;
+      --display: "Space Grotesk", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+    .mono { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--muted); }
+    .eyebrow::before { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); content: ""; }
+
+    .topbar { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgba(32,35,31,.1); background: rgba(245,243,237,.94); backdrop-filter: blur(14px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 19px; font-weight: 700; letter-spacing: -.06em; white-space: nowrap; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; background: var(--green); font-size: 16px; transform: rotate(-8deg); }
+    .nav-links { display: flex; align-items: center; gap: 29px; }
+    .nav-links a { color: #65675f; font-size: 13px; font-weight: 600; transition: color .2s; }
+    .nav-links a:hover { color: var(--purple); }
+    .nav-cta { padding: 11px 16px; border: 0; border-radius: 7px; background: var(--ink); color: white; font-size: 12px; font-weight: 700; }
+    .nav-cta:hover { background: var(--purple); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 24px; }
+
+    .hero { position: relative; overflow: hidden; padding: 86px 0 74px; }
+    .hero::after { position: absolute; z-index: -1; top: 40px; right: -120px; width: 520px; height: 520px; border: 1px solid rgba(32,35,31,.07); border-radius: 50%; box-shadow: 0 0 0 55px rgba(32,35,31,.018), 0 0 0 110px rgba(32,35,31,.018); content: ""; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 64px; }
+    .hero h1 { max-width: 700px; margin: 24px 0 20px; font-family: var(--display); font-size: clamp(52px, 7vw, 88px); font-weight: 600; letter-spacing: -.085em; line-height: .96; }
+    .hero h1 span { position: relative; z-index: 0; white-space: nowrap; }
+    .hero h1 span::after { position: absolute; z-index: -1; right: -4px; bottom: 5px; left: -4px; height: 21px; background: var(--green); content: ""; transform: rotate(-1.5deg); }
+    .hero-copy { max-width: 440px; margin: 0 0 28px; color: #696b64; font-size: 16px; line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; border: 1px solid var(--ink); border-radius: 7px; background: var(--ink); color: white; font-size: 13px; font-weight: 700; transition: transform .2s, background .2s; }
+    .button:hover { background: var(--purple); border-color: var(--purple); transform: translateY(-2px); }
+    .button.secondary { background: transparent; color: var(--ink); }
+    .button.secondary:hover { background: white; border-color: white; }
+    .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 28px; color: var(--muted); font-size: 11px; }
+    .avatars { display: flex; padding-left: 5px; }
+    .avatar { width: 25px; height: 25px; display: grid; place-items: center; margin-left: -5px; border: 2px solid var(--paper); border-radius: 50%; background: #e5a984; font-size: 11px; }
+    .avatar:nth-child(2) { background: #bdd9c5; }
+    .avatar:nth-child(3) { background: #d1c1fa; }
+
+    .hero-visual { position: relative; min-height: 410px; display: grid; place-items: center; }
+    .orbit { position: absolute; width: 370px; height: 370px; border: 1px dashed #c9c8bd; border-radius: 50%; animation: spin 48s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .orbit-dot { position: absolute; top: 39px; right: 51px; width: 15px; height: 15px; border-radius: 50%; background: var(--purple); }
+    .product-card { position: relative; width: 300px; padding: 19px; border: 1px solid #e8e5dc; border-radius: 15px; background: var(--white); box-shadow: 0 20px 65px rgba(31,35,28,.11); transform: rotate(-4deg); }
+    .product-image { position: relative; height: 225px; overflow: hidden; display: grid; place-items: center; border-radius: 9px; background: #ece9e0; }
+    .product-image::before { position: absolute; width: 165px; height: 165px; border: 1px solid rgba(32,35,31,.13); border-radius: 50%; content: ""; }
+    .shoe { position: relative; width: 190px; height: 91px; transform: rotate(-12deg); }
+    .shoe-upper { position: absolute; right: 5px; bottom: 16px; left: 15px; height: 59px; border: 2px solid #30322c; border-radius: 60% 48% 18% 28%; background: #fffdf6; transform: skewX(-17deg); }
+    .shoe-upper::before { position: absolute; top: 8px; left: 19px; width: 77px; height: 29px; border-top: 2px solid var(--purple); border-bottom: 2px solid var(--purple); content: ""; transform: skewY(-21deg); }
+    .shoe-upper::after { position: absolute; top: 1px; right: 28px; width: 33px; height: 28px; border-left: 2px solid #30322c; border-radius: 0 17px 0 0; content: ""; transform: skewX(22deg); }
+    .shoe-sole { position: absolute; right: 0; bottom: 7px; left: 4px; height: 19px; border: 2px solid #30322c; border-radius: 45% 21% 40% 40%; background: var(--green); }
+    .sticker { position: absolute; top: 17px; right: 15px; display: grid; width: 47px; height: 47px; place-items: center; border-radius: 50%; background: var(--coral); color: white; font-family: var(--mono); font-size: 10px; line-height: 1.1; text-align: center; transform: rotate(11deg); }
+    .product-meta { display: flex; justify-content: space-between; gap: 12px; padding-top: 16px; }
+    .product-meta strong { display: block; font-size: 13px; }
+    .product-meta span { color: var(--muted); font-size: 11px; }
+    .price { color: var(--purple); font-family: var(--display); font-size: 19px; font-weight: 700; white-space: nowrap; }
+    .float-tag { position: absolute; display: flex; align-items: center; gap: 9px; padding: 11px 14px; border: 1px solid #eceae2; border-radius: 9px; background: white; box-shadow: 0 10px 24px rgba(31,35,28,.07); font-size: 11px; font-weight: 700; }
+    .float-tag .mini-icon { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 7px; background: var(--green); }
+    .float-tag.one { top: 40px; right: 3px; transform: rotate(4deg); }
+    .float-tag.two { bottom: 45px; left: -1px; transform: rotate(-5deg); }
+    .float-tag.two .mini-icon { background: #e8e1ff; }
+
+    .ticker { overflow: hidden; border-block: 1px solid var(--line); background: #efede5; }
+    .ticker-track { min-height: 55px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 22px 40px; color: #76776f; }
+    .ticker-item { display: flex; align-items: center; gap: 10px; }
+    .ticker-item strong { color: var(--ink); font-family: var(--display); font-size: 15px; letter-spacing: -.04em; }
+    .ticker-item span { font-size: 10px; }
+    .ticker-star { color: var(--purple); font-size: 15px; }
+
+    section { padding: 94px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 36px; }
+    .section-head h2 { max-width: 600px; margin: 14px 0 0; font-family: var(--display); font-size: clamp(36px, 5vw, 54px); font-weight: 600; letter-spacing: -.07em; line-height: 1.02; }
+    .section-head p { max-width: 345px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .agent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .agent-card { min-height: 328px; display: flex; flex-direction: column; padding: 23px; border: 1px solid var(--line); border-radius: 11px; background: var(--white); transition: transform .25s, box-shadow .25s; }
+    .agent-card:hover { box-shadow: 0 15px 34px rgba(31,35,28,.07); transform: translateY(-4px); }
+    .agent-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .agent-logo { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 11px; background: var(--green); font-family: var(--display); font-size: 20px; font-weight: 700; }
+    .agent-card:nth-child(2) .agent-logo { background: #e8e1ff; }
+    .agent-card:nth-child(3) .agent-logo { background: #ffe1d8; }
+    .badge { padding: 7px 9px; border-radius: 20px; background: #f0efe9; color: #65675f; font-family: var(--mono); font-size: 9px; letter-spacing: .04em; text-transform: uppercase; }
+    .badge.pick { background: var(--green); color: #3b4817; }
+    .agent-card h3 { margin: 21px 0 8px; font-family: var(--display); font-size: 24px; letter-spacing: -.06em; }
+    .agent-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .agent-points { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+    .agent-points span { padding: 7px 9px; border: 1px solid var(--line); border-radius: 5px; color: #666860; font-size: 10px; }
+    .agent-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 22px; }
+    .agent-opinion { color: var(--muted); font-size: 10px; }
+    .agent-opinion strong { color: var(--ink); }
+    .arrow-link { display: inline-flex; align-items: center; gap: 7px; color: var(--purple); font-size: 11px; font-weight: 700; }
+    .disclaimer { margin: 17px 0 0; color: #898a81; font-size: 10px; line-height: 1.6; }
+
+    .calculator-section { background: #23251f; color: white; }
+    .calculator-section .eyebrow { color: #b6b8ad; }
+    .calculator-section .eyebrow::before { background: var(--green); }
+    .calculator-section .section-head p { color: #b6b8ad; }
+    .calculator-section .section-head { margin-bottom: 30px; }
+    .calc-card { display: grid; grid-template-columns: 1.1fr .9fr; overflow: hidden; border: 1px solid #41433b; border-radius: 13px; }
+    .calc-inputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 18px; padding: 29px; }
+    .field label { display: block; margin-bottom: 9px; color: #c5c6bf; font-size: 11px; }
+    .input-wrap { position: relative; }
+    .input-wrap span { position: absolute; top: 50%; right: 13px; color: #91938a; font-size: 13px; transform: translateY(-50%); }
+    .field input { width: 100%; height: 45px; padding: 0 37px 0 13px; border: 1px solid #46483f; border-radius: 6px; outline: none; background: #2b2d27; color: white; font-family: var(--mono); font-size: 14px; }
+    .field input:focus { border-color: var(--green); }
+    .calc-result { display: flex; flex-direction: column; justify-content: center; padding: 34px; background: var(--green); color: var(--ink); }
+    .result-label { color: #555d36; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    .profit { margin: 5px 0 3px; font-family: var(--display); font-size: clamp(50px, 7vw, 72px); font-weight: 600; letter-spacing: -.09em; line-height: 1; }
+    .result-sub { margin-bottom: 24px; color: #555d36; font-size: 11px; }
+    .result-divider { border-top: 1px solid rgba(32,35,31,.17); }
+    .result-row { display: flex; justify-content: space-between; gap: 14px; padding-top: 13px; font-size: 11px; }
+    .result-row span { color: #555d36; }
+    .result-row strong { font-family: var(--mono); font-weight: 500; }
+    .calc-footnote { margin: 15px 0 0; color: #989a90; font-size: 10px; line-height: 1.6; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .step-card { position: relative; min-height: 216px; padding: 21px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+    .step-number { color: var(--purple); font-family: var(--mono); font-size: 11px; }
+    .step-card h3 { margin: 47px 0 10px; font-family: var(--display); font-size: 19px; letter-spacing: -.05em; }
+    .step-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .step-arrow { position: absolute; top: 17px; right: 19px; color: #c5c5b9; font-size: 17px; }
+
+    .ideas-section { padding-top: 5px; }
+    .ideas-grid { display: grid; grid-template-columns: 1.05fr .95fr .95fr; gap: 15px; }
+    .idea-card { min-height: 315px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 20px; border-radius: 10px; }
+    .idea-card:nth-child(1) { background: #e8e2ff; }
+    .idea-card:nth-child(2) { background: #f4e3d1; }
+    .idea-card:nth-child(3) { background: #dff0dc; }
+    .idea-art { position: relative; min-height: 155px; display: grid; place-items: center; }
+    .art-disc { width: 135px; height: 135px; display: grid; place-items: center; border: 1px solid rgba(32,35,31,.18); border-radius: 50%; font-size: 53px; transform: rotate(-12deg); }
+    .idea-card:nth-child(2) .art-disc { border-radius: 37% 63% 65% 35% / 42% 42% 58% 58%; background: rgba(255,255,255,.4); transform: rotate(11deg); }
+    .idea-card:nth-child(3) .art-disc { border-radius: 30px; background: rgba(255,255,255,.35); transform: rotate(5deg); }
+    .idea-card .mono { color: #67685f; font-size: 9px; }
+    .idea-card h3 { margin: 9px 0 5px; font-family: var(--display); font-size: 21px; letter-spacing: -.06em; }
+    .idea-card p { max-width: 270px; margin: 0; color: #696a61; font-size: 11px; line-height: 1.6; }
+
+    .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; }
+    .faq-intro h2 { margin: 14px 0 15px; font-family: var(--display); font-size: 48px; letter-spacing: -.075em; line-height: 1; }
+    .faq-intro p { max-width: 280px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list details:first-child { border-top: 1px solid var(--line); }
+    .faq-list summary { position: relative; padding: 20px 30px 20px 0; cursor: pointer; font-size: 13px; font-weight: 700; list-style: none; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { position: absolute; top: 17px; right: 2px; color: var(--purple); content: "+"; font-family: var(--mono); font-size: 18px; }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { max-width: 560px; margin: -4px 0 20px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+    .footer { padding: 31px 0; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer p { margin: 0; color: var(--muted); font-size: 10px; }
+    .footer-links { display: flex; gap: 17px; color: #676960; font-size: 10px; }
+    .footer-links a:hover { color: var(--purple); }
+
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero { padding: 66px 0 44px; }
+      .hero-visual { min-height: 355px; }
+      .orbit { width: 320px; height: 320px; }
+      .agent-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .ideas-grid { grid-template-columns: repeat(2, 1fr); }
+      .idea-card:first-child { grid-column: span 2; }
+      .faq-layout { gap: 40px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(100% - 34px, 440px); }
+      .nav { min-height: 64px; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .nav-links { position: absolute; top: 63px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 17px 14px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .hero { padding-top: 51px; }
+      .hero h1 { font-size: clamp(50px, 14vw, 69px); }
+      .hero-copy { font-size: 14px; }
+      .hero-visual { min-height: 320px; }
+      .orbit { width: 280px; height: 280px; }
+      .product-card { width: 255px; padding: 14px; }
+      .product-image { height: 188px; }
+      .shoe { transform: scale(.85) rotate(-12deg); }
+      .float-tag.one { right: -4px; }
+      .float-tag.two { left: -6px; }
+      .ticker-track { justify-content: flex-start; gap: 16px 23px; padding-block: 14px; }
+      .ticker-item span { display: none; }
+      section { padding: 69px 0; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 26px; }
+      .section-head h2 { font-size: 41px; }
+      .agent-grid { grid-template-columns: 1fr; }
+      .agent-card { min-height: 285px; }
+      .calc-card { grid-template-columns: 1fr; }
+      .calc-inputs { gap: 17px 12px; padding: 20px; }
+      .calc-result { padding: 26px 23px; }
+      .steps-grid { gap: 10px; }
+      .step-card { min-height: 208px; padding: 16px; }
+      .step-card h3 { margin-top: 37px; font-size: 17px; }
+      .ideas-grid { grid-template-columns: 1fr; }
+      .idea-card:first-child { grid-column: auto; }
+      .idea-card { min-height: 280px; }
+      .faq-layout { grid-template-columns: 1fr; gap: 24px; }
+      .faq-intro h2 { font-size: 41px; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navigation principale">
+      <a class="brand" href="#accueil" aria-label="Flip Club, accueil"><span class="brand-mark">↗</span> flip club<span style="color:var(--purple)">.</span></a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="#agents">Les agents</a>
+        <a href="#methode">La méthode</a>
+        <a href="#calculateur">Calculateur</a>
+        <a href="#idees">Idées produits</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <a class="nav-cta" href="#calculateur">Calculer ma marge ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow mono">Le guide achat-revente, sans blabla</div>
+          <h1>Tu sources.<br>Tu <span>flip.</span><br>Tu progresses.</h1>
+          <p class="hero-copy">Les bons réflexes pour trouver un fournisseur, choisir ton agent et savoir si ton prochain achat vaut vraiment le coup.</p>
+          <div class="hero-actions">
+            <a class="button" href="#agents">Trouver mon agent <span>↗</span></a>
+            <a class="button secondary" href="#methode">Découvrir la méthode</a>
+          </div>
+          <div class="hero-note">
+            <div class="avatars" aria-hidden="true"><span class="avatar">✳</span><span class="avatar">↗</span><span class="avatar">✦</span></div>
+            <span>Des conseils concrets. Tes décisions, ton business.</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration d'une paire de baskets à revendre">
+          <div class="orbit"><span class="orbit-dot"></span></div>
+          <div class="product-card">
+            <div class="product-image">
+              <div class="shoe" aria-hidden="true"><div class="shoe-upper"></div><div class="shoe-sole"></div></div>
+              <span class="sticker">BON<br>PLAN</span>
+            </div>
+            <div class="product-meta">
+              <div><strong>La bonne trouvaille</strong><span>Recherche · comparaison · calcul</span></div>
+              <span class="price">?? €</span>
+            </div>
+          </div>
+          <div class="float-tag one"><span class="mini-icon">⌕</span> Sourcer malin</div>
+          <div class="float-tag two"><span class="mini-icon">↗</span> Marge calculée</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Catégories couvertes">
+      <div class="ticker-track wrap">
+        <div class="ticker-item"><span class="ticker-star">✳</span><strong>Fournisseurs</strong><span>bien choisis</span></div>
+        <div class="ticker-item"><span class="ticker-star">✳</span><strong>Agents</strong><span>à comparer</span></div>
+        <div class="ticker-item"><span class="ticker-star">✳</span><strong>Calculateur</strong><span>de marge</span></div>
+        <div class="ticker-item"><span class="ticker-star">✳</span><strong>Vente</strong><span>plus futée</span></div>
+      </div>
+    </div>
+
+    <section id="agents">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow mono">01 — Trouve ton intermédiaire</div><h2>Un bon agent,<br>ça change la donne.</h2></div>
+          <p>Un agent peut aider à acheter auprès de vendeurs, regrouper des articles et organiser l’expédition. Compare toujours les frais, les options et les conditions du moment.</p>
+        </div>
+        <div class="agent-grid" id="agent-grid"></div>
+        <p class="disclaimer">Sélection éditoriale, pas un classement indépendant ni une garantie de qualité. Les services, frais, délais et disponibilités changent : vérifie les informations directement auprès de chaque agent avant de commander. Certains liens peuvent être des liens partenaires si tu les remplaces par tes propres liens affiliés.</p>
+      </div>
+    </section>
+
+    <section class="calculator-section" id="calculateur">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow mono">02 — Les chiffres d’abord</div><h2>Combien tu gardes<br>vraiment ?</h2></div>
+          <p>Estime ta marge avant d’acheter. Ajoute tous les coûts : le prix fournisseur n’est qu’une partie de l’histoire.</p>
+        </div>
+        <div class="calc-card">
+          <div class="calc-inputs">
+            <div class="field"><label for="buy-price">Prix d’achat unitaire</label><div class="input-wrap"><input id="buy-price" type="number" min="0" step="0.01" value="18"><span>€</span></div></div>
+            <div class="field"><label for="sell-price">Prix de revente</label><div class="input-wrap"><input id="sell-price" type="number" min="0" step="0.01" value="49"><span>€</span></div></div>
+            <div class="field"><label for="shipping">Part livraison / article</label><div class="input-wrap"><input id="shipping" type="number" min="0" step="0.01" value="8"><span>€</span></div></div>
+            <div class="field"><label for="fees">Frais de vente estimés</label><div class="input-wrap"><input id="fees" type="number" min="0" max="100" step="0.1" value="12"><span>%</span></div></div>
+            <div class="field"><label for="other-costs">Autres coûts / article</label><div class="input-wrap"><input id="other-costs" type="number" min="0" step="0.01" value="2"><span>€</span></div></div>
+            <div class="field"><label for="quantity">Nombre d’articles</label><div class="input-wrap"><input id="quantity" type="number" min="1" step="1" value="5"><span>pcs</span></div></div>
+          </div>
+          <div class="calc-result" aria-live="polite">
+            <span class="result-label">Marge nette estimée / article</span>
+            <strong class="profit" id="profit">—</strong>
+            <span class="result-sub" id="margin-label">Estimation indicative, pas une promesse de gain.</span>
+            <div class="result-divider"></div>
+            <div class="result-row"><span>Marge totale estimée</span><strong id="total-profit">—</strong></div>
+            <div class="result-row"><span>Coût total / article</span><strong id="total-cost">—</strong></div>
+            <div class="result-row"><span>Retour sur coût estimé</span><strong id="roi">—</strong></div>
+          </div>
+        </div>
+        <p class="calc-footnote">Le calcul ne tient pas automatiquement compte des impôts, retours, douanes, frais de paiement, emballage ou pertes. Ajoute-les dans « autres coûts » pour affiner ton estimation. Vérifie les règles applicables à ton activité.</p>
+      </div>
+    </section>
+
+    <section id="methode">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow mono">03 — De l’idée à la vente</div><h2>Le plan, en quatre étapes.</h2></div>
+          <p>Pas besoin de commander en gros dès le premier jour. Valide la demande, les coûts et la qualité avant de passer à l’échelle.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01 / REPÉRER</span><span class="step-arrow">↗</span><h3>Observe la demande</h3><p>Regarde ce qui se vend vraiment, à quel prix et à quelle vitesse sur tes plateformes.</p></article>
+          <article class="step-card"><span class="step-number">02 / SOURCER</span><span class="step-arrow">↗</span><h3>Compare les offres</h3><p>Vérifie les avis, les photos réelles, les tailles, les matériaux et les conditions du vendeur.</p></article>
+          <article class="step-card"><span class="step-number">03 / TESTER</span><span class="step-arrow">↗</span><h3>Commence petit</h3><p>Teste un échantillon ou un petit lot. Contrôle l’article avant d’engager plus de budget.</p></article>
+          <article class="step-card"><span class="step-number">04 / REVENDRE</span><span class="step-arrow">↗</span><h3>Calcule, puis ajuste</h3><p>Compte tous les frais, fais une annonce honnête et réinvestis seulement ce que tu peux te permettre.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="ideas-section" id="idees">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow mono">04 — Pistes à explorer</div><h2>Des idées, pas des promesses.</h2></div>
+          <p>Quelques catégories à étudier selon ta clientèle, la saison et les règles de ta plateforme.</p>
+        </div>
+        <div class="ideas-grid">
+          <article class="idea-card"><div class="idea-art"><div class="art-disc">👟</div></div><div><span class="mono">STYLE & STREETWEAR</span><h3>Accessoires du quotidien</h3><p>Sacs, casquettes et accessoires faciles à photographier. Vérifie marque, authenticité et demande.</p></div></article>
+          <article class="idea-card"><div class="idea-art"><div class="art-disc">⌁</div></div><div><span class="mono">HOME & ORGANISATION</span><h3>Petits objets pratiques</h3><p>Rangement, déco compacte et accessoires utiles : pense qualité, sécurité et frais d’expédition.</p></div></article>
+          <article class="idea-card"><div class="idea-art"><div class="art-disc">✳</div></div><div><span class="mono">HOBBY & CRÉATION</span><h3>Accessoires de niche</h3><p>Équipement créatif ou loisirs : une audience précise peut compter plus qu’une tendance virale.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap faq-layout">
+        <div class="faq-intro"><div class="eyebrow mono">05 — Questions fréquentes</div><h2>Avant de<br>te lancer.</h2><p>La revente demande de la recherche et une bonne gestion des risques. Voici quelques bases pour démarrer plus sereinement.</p></div>
+        <div class="faq-list">
+          <details><summary>Quel agent choisir pour commencer ?</summary><p>Compare d’abord BoonBuy et HipoBuy selon les produits que tu recherches, les frais affichés, les options de contrôle qualité, les moyens de paiement et les retours récents d’utilisateurs. Fais un petit test avant une commande importante.</p></details>
+          <details><summary>Comment savoir si un produit est rentable ?</summary><p>Estime le prix auquel il peut réellement se vendre, puis soustrais achat, livraison, frais de plateforme, emballage et autres coûts. Le calculateur ci-dessus donne une estimation, pas une garantie de vente.</p></details>
+          <details><summary>Est-ce qu’il faut commander beaucoup dès le début ?</summary><p>Non. Un petit échantillon ou un lot limité aide à vérifier la qualité, les délais et la demande sans immobiliser trop de budget.</p></details>
+          <details><summary>Quels produits faut-il éviter ?</summary><p>Évite les contrefaçons, les produits interdits ou dangereux et les articles dont tu ne peux pas établir l’origine ou la conformité. Vérifie les règles de ta plateforme et les obligations locales avant toute mise en vente.</p></details>
+          <details><summary>Comment vérifier les frais d’un agent ?</summary><p>Consulte son site officiel au moment de la commande et additionne le prix de l’article, les frais de service, la livraison internationale et les éventuels frais douaniers. Les tarifs et conditions peuvent évoluer.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <a class="brand" href="#accueil"><span class="brand-mark">↗</span> flip club<span style="color:var(--purple)">.</span></a>
+      <p>Guide indépendant. Vérifie les règles et les coûts avant d’acheter ou de revendre.</p>
+      <div class="footer-links"><a href="#agents">Les agents</a><a href="#calculateur">Calculateur</a><a href="#faq">FAQ</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const suppliers = [
+      {
+        name: "BoonBuy",
+        mark: "B",
+        label: "Notre point de départ",
+        favorite: true,
+        description: "À explorer si tu veux centraliser tes recherches et comparer les options d’achat et d’expédition proposées.",
+        points: ["À comparer : frais", "À vérifier : contrôle qualité"],
+        note: "Coup de cœur éditorial",
+        url: "https://www.boonbuy.com"
+      },
+      {
+        name: "HipoBuy",
+        mark: "H",
+        label: "Une autre option",
+        favorite: false,
+        description: "Une alternative à mettre en regard de BoonBuy : compare les services, les conditions et le coût complet selon ton panier.",
+        points: ["À comparer : livraison", "À vérifier : retours"],
+        note: "À comparer selon ton besoin",
+        url: "https://hipobuy.com"
+      },
+      {
+        name: "Ton prochain agent",
+        mark: "+",
+        label: "À personnaliser",
+        favorite: false,
+        description: "Ajoute ici un fournisseur ou un agent que tu as testé. Partage une recommandation utile, transparente et à jour.",
+        points: ["Ajoute ton avis", "Mets à jour les infos"],
+        note: "Ta sélection",
+        url: "#agents"
+      }
+    ];
+
+    const agentGrid = document.querySelector("#agent-grid");
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]);
+    agentGrid.innerHTML = suppliers.map((supplier) => `
+      <article class="agent-card">
+        <div class="agent-top">
+          <div class="agent-logo" aria-hidden="true">${escapeHtml(supplier.mark)}</div>
+          <span class="badge${supplier.favorite ? " pick" : ""}">${escapeHtml(supplier.label)}</span>
+        </div>
+        <h3>${escapeHtml(supplier.name)}</h3>
+        <p>${escapeHtml(supplier.description)}</p>
+        <div class="agent-points">${supplier.points.map((point) => `<span>${escapeHtml(point)}</span>`).join("")}</div>
+        <div class="agent-bottom">
+          <span class="agent-opinion"><strong>${escapeHtml(supplier.note)}</strong></span>
+          <a class="arrow-link" href="${escapeHtml(/^https?:\/\//i.test(supplier.url) || supplier.url.startsWith("#") ? supplier.url : "#agents")}"${/^https?:\/\//i.test(supplier.url) ? ' target="_blank" rel="noopener noreferrer"' : ""}>Découvrir <span>↗</span></a>
+        </div>
+      </article>
+    `).join("");
+
+    const fields = ["buy-price", "sell-price", "shipping", "fees", "other-costs", "quantity"];
+    const readValue = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
+    const euros = (amount) => `${amount.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+
+    function updateCalculator() {
+      const purchase = readValue("buy-price");
+      const sale = readValue("sell-price");
+      const shipping = readValue("shipping");
+      const feeRate = Math.min(readValue("fees"), 100) / 100;
+      const other = readValue("other-costs");
+      const quantity = Math.max(1, Math.floor(readValue("quantity")));
+      const fees = sale * feeRate;
+      const cost = purchase + shipping + other + fees;
+      const profit = sale - cost;
+      const total = profit * quantity;
+      const roi = cost > 0 ? profit / cost * 100 : 0;
+
+      document.querySelector("#profit").textContent = euros(profit);
+      document.querySelector("#total-profit").textContent = euros(total);
+      document.querySelector("#total-cost").textContent = euros(cost);
+      document.querySelector("#roi").textContent = `${roi.toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %`;
+      document.querySelector("#margin-label").textContent = profit >= 0 ? "Estimation indicative, pas une promesse de gain." : "Attention : avec ces coûts, la marge estimée est négative.";
+    }
+
+    fields.forEach((id) => document.getElementById(id).addEventListener("input", updateCalculator));
+    updateCalculator();
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+      menuToggle.textContent = "☰";
+    }));
+  </script>
+</body>
+</html>
